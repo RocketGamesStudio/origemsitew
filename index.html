@@ -1,0 +1,115 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Origem AI</title>
+<meta name="claude:search" content="Aplicativo Origem AI: converse com uma IA sobre um problema, gere um plano em cinco perguntas, marque o progresso e retome pelo histórico. Visual azul, verde e amarelo com um pequeno universo no envio.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Lexend:wght@300;500&display=swap" rel="stylesheet"><style>
+:root{color-scheme:dark;--t:#fff;--m:#c6d8f5;--l:#ffffff24;--az:#002776;--vd:#00b344;--am:#5fe08f;--bg:#020a1f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#020a1f}
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{display:flex;overflow:hidden;background:#020a1f;color:var(--t);font:300 15.5px/1.75 Lexend,system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}button:disabled{opacity:.5}:focus-visible{outline:2px solid var(--am);outline-offset:2px}[hidden]{display:none!important}
+h1,h2,h3,.logo{font-family:Unbounded,system-ui,sans-serif;line-height:1.3}h1{font-size:clamp(22px,3.6vw,34px);font-weight:500}h2{font-size:13px;font-weight:500}h3{font-size:14px;font-weight:500}
+.logo{font-size:19px}.logo i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--am);margin-left:3px}
+aside{width:272px;flex:none;display:flex;flex-direction:column;gap:12px;padding:18px;background:linear-gradient(#020a1f 50%,#033024);border-right:1px solid var(--l);min-height:0}h2,#hist small{color:var(--m)}
+.b{border:1px solid var(--l);border-radius:6px 18px;padding:6px 14px;font-size:14px}.b:hover{border-color:var(--vd)}.forte{background:linear-gradient(100deg,#002776,#00802f);border-color:#ffffff40}
+input,select{background:#ffffff12;border:1px solid var(--l);border-radius:8px;padding:8px 10px;min-width:0;max-width:100%}option{background:#020a1f}
+#hist{list-style:none;padding:0;overflow-y:auto;flex:1;min-height:0}#hist li{padding:8px 10px;border-radius:10px;margin-bottom:4px}#hist li.on{background:#ffffff12;box-shadow:inset 3px 0 var(--vd)}#hist button{display:block;width:100%;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#hist small{display:block;font-size:11px}.ac{display:flex;gap:14px}#hist .ac button{width:auto;font-size:11px;color:var(--m);text-decoration:underline}aside nav{display:grid;justify-items:start;border-top:1px solid var(--l);padding-top:8px}
+main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(#ffffff2e 1px,transparent 1.6px) 0 0/97px 113px,radial-gradient(90% 55% at 50% 100%,#009c3b73,transparent),radial-gradient(70% 45% at 100% 0,#1246b550,transparent),#020a1f}
+header{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--l)}header span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;text-align:center}
+#tela{flex:1;overflow-y:auto;padding:26px 18px;overflow-wrap:anywhere}#tela>*{max-width:720px;margin-inline:auto}
+.inicio{display:flex;flex-direction:column;justify-content:center;min-height:100%}.inicio p{color:var(--m);margin:10px 0 24px}.sug{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.sug button{text-align:left;padding:12px 0;border-top:1px solid var(--l);font-size:14px;color:var(--m)}.sug button:hover{color:#fff;border-color:var(--vd)}
+.msg{margin-bottom:24px;white-space:pre-wrap}.eu{width:fit-content;max-width:85%!important;margin-right:max(0px,calc(50% - 360px))!important;padding:10px 16px;background:linear-gradient(120deg,#002776,#00602f);border-radius:14px 3px 14px 14px}
+.ia{border-left:2px solid;border-image:linear-gradient(var(--am),var(--vd),#3b7bff) 1;padding-left:18px}.quem{display:block;font:500 11px Unbounded,sans-serif;color:var(--vd)}
+.mini{font-size:12.5px;color:var(--m);text-decoration:underline;text-underline-offset:3px}.erro{border-left:3px solid var(--am);padding-left:14px;margin-bottom:20px}
+.pensa-linha{display:flex;align-items:center;gap:12px;margin-bottom:24px;color:var(--m)}.pensa-linha canvas{width:42px;height:42px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.ctl label{display:grid;gap:4px;font-size:12px;flex:1 1 220px}
+.plano{border-top:3px solid var(--vd);padding-top:16px;margin-bottom:24px}.plano section{display:grid;grid-template-columns:48px minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--l)}.plano section>b{font:500 17px Unbounded,sans-serif;color:var(--am)}.plano h4{font-size:12px;color:var(--vd);margin-top:10px;font-weight:500}.plano p{white-space:pre-wrap}.plano label{display:flex;gap:10px;margin-top:8px}progress{width:100%;accent-color:var(--vd)}
+.sol{padding:16px 0;border-bottom:1px solid var(--l)}.sol p{color:var(--m)}.acoes{margin-top:8px}
+#caixa{width:100%;max-width:756px;margin:auto;padding:0 18px 16px}.extra{display:flex;justify-content:flex-end;gap:16px;padding-bottom:4px}#gerar{color:var(--am)}
+.campo{display:flex;align-items:flex-end;gap:8px;background:#05143aee;border:1px solid var(--l);border-radius:28px;padding:6px}.campo:focus-within{border-color:var(--vd);box-shadow:0 0 0 3px #00b34422}#txt{flex:1;min-width:0;background:none;border:0;outline:0;resize:none;max-height:150px;padding:9px 12px}
+#uni{width:46px;height:46px;flex:none;padding:0;border-radius:50%;background:radial-gradient(#0e3a80,#020a24 72%);box-shadow:0 0 0 1px #00b34466,0 0 14px #00b34444;transition:.3s}#uni canvas{width:100%;height:100%;border-radius:50%}#uni:hover{transform:scale(1.08);box-shadow:0 0 0 1px var(--vd),0 0 20px #00b34488}#uni.envia{animation:e .6s ease-out}#uni.pensa{box-shadow:0 0 0 2px var(--am),0 0 20px #00b344aa}@keyframes e{45%{transform:scale(1.25);box-shadow:0 0 0 14px #00b34400,0 0 34px var(--vd)}}
+@media(min-width:801px){body.fechado aside{display:none}#topo{visibility:hidden}}
+@media(max-width:800px){aside{position:fixed;z-index:3;inset:env(safe-area-inset-top,0px) auto 0 0;width:min(300px,85vw);display:none;box-shadow:0 0 0 100vw #000a}body.aberto aside{display:flex}.sug{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<aside id="lado" aria-label="Barra lateral"><b class="logo">origem<i></i></b><button class="b forte" id="nova">+ Nova origem</button><h2>Meu histórico</h2><input id="busca" type="search" placeholder="Pesquisar conversas" aria-label="Pesquisar conversas"><ul id="hist"></ul><nav><button id="irS">Minhas soluções</button><button id="irC">Configurações</button></nav></aside>
+<main><header><button class="b" id="menu" aria-controls="lado">Histórico</button><span id="tit"></span><button class="b" id="topo">+ Nova</button></header>
+<div id="tela"></div>
+<form id="caixa"><div class="extra"><button type="button" class="mini" id="gerar" hidden>Transformar em plano</button><button type="button" class="mini" id="vertempo">Prazo e tempo</button></div><div class="campo"><textarea id="txt" rows="1" maxlength="4000" placeholder="Conte o que está acontecendo" aria-label="Mensagem"></textarea><button id="uni" aria-label="Enviar mensagem"><canvas width="144" height="144"></canvas></button></div></form></main>
+<script>
+function universo(botao){const x=botao.querySelector('canvas').getContext('2d'),P=Array.from({length:130},(_,i)=>({r:8+Math.random()**1.4*60,a:i%3*2.1+Math.random(),s:Math.random()*1.7+.5,c:['#fff','#009c3b','#3b7bff','#7fb0ff','#5fe08f'][i%17?i%4:4]}));let t=0;const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function q(){if(!x.canvas.isConnected)return;const c=botao.className;t+=c=='pensa'?.05:c=='envia'?.09:c=='digita'?.016:.005;x.clearRect(0,0,144,144);const g=x.createRadialGradient(72,72,0,72,72,c?34:24);g.addColorStop(0,'#fff');g.addColorStop(.35,c=='pensa'?'#5fe08f':'#009c3b');g.addColorStop(1,'transparent');
+for(const p of P){const a=p.a+p.r*.045+t*(1.7-p.r/60);x.fillStyle=p.c;x.globalAlpha=Math.sin(a)>0?1:.45;x.beginPath();x.arc(72+Math.cos(a)*p.r,72+Math.sin(a)*p.r*.52+Math.cos(a)*p.r*.22,p.s,0,7);x.fill()}
+x.globalAlpha=1;x.fillStyle=g;x.fillRect(0,0,144,144);if(!calmo)requestAnimationFrame(q)})()}
+</script><script>
+const $=s=>document.querySelector(s),CHAVE='origem.v1';
+const PRAZOS=['Hoje','Até 7 dias','De 2 a 4 semanas','De 1 a 3 meses','Mais de 3 meses','Sem prazo definido','Personalizado'];
+const TEMPOS=['Até 30 minutos por dia','De 30 minutos a 1 hora por dia','De 1 a 2 horas por dia','Mais de 2 horas por dia','Algumas horas por semana','Disponibilidade variável','Personalizado'];
+// Armazenamento isolado: substitua por um banco de dados com contas
+const Banco={ler(){try{return JSON.parse(localStorage.getItem(CHAVE))||[]}catch{return[]}},gravar(d){try{localStorage.setItem(CHAVE,JSON.stringify(d))}catch{$('#tit').textContent='Não foi possível salvar neste navegador'}}};
+let db=Banco.ler(),id=null,vista='chat',ocupado=null,erro=null,tempoAberto=false;
+const atual=()=>db.find(c=>c.id==id),salvar=()=>Banco.gravar(db),data=t=>new Date(t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+const prog=c=>c.plano?Math.round(100*c.plano.acoes.filter(a=>a.ok).length/c.plano.acoes.length):0;
+const estado=c=>!c.plano?'Em análise':prog(c)==100?'Concluído':prog(c)?'Em andamento':'Plano criado';
+function el(t,txt,p={}){const e=document.createElement(t);if(txt!=null)e.textContent=txt;return Object.assign(e,p)}
+const bt=(t,f,cl='mini')=>el('button',t,{type:'button',className:cl,onclick:f});
+function copiar(t,b){const ok=()=>b.textContent='Copiado';(navigator.clipboard?.writeText(t)||Promise.reject()).then(ok,()=>{const a=el('textarea',null,{value:t,rows:5});b.after(a);a.select();b.textContent='Selecionado: copie o texto'})}
+// Exclusão em dois toques
+const excluir=(t,f)=>{const b=bt(t,()=>{if(b.dataset.c)f();else{b.dataset.c=1;b.textContent='Confirmar exclusão'}});return b};
+function abrir(i,v='chat'){id=i;vista=v;document.body.classList.remove('aberto');desenhar()}
+function historico(){const u=$('#hist'),q=$('#busca').value.toLowerCase();u.textContent='';
+const L=db.filter(c=>(c.titulo+c.msgs.map(m=>m.t).join(' ')).toLowerCase().includes(q)).sort((a,b)=>b.em-a.em);
+if(!L.length)u.append(el('li',q?'Nada encontrado.':'Suas conversas aparecem aqui.'));
+for(const c of L){const li=el('li',null,{className:c.id==id?'on':''}),ac=el('div',null,{className:'ac'});
+ac.append(bt('Renomear',()=>{const i=el('input',null,{value:c.titulo,maxLength:70});i.onkeydown=e=>{if(e.key=='Enter'){c.titulo=i.value.trim()||c.titulo;salvar();desenhar()}};ac.replaceChildren(i,bt('Salvar',()=>i.onkeydown({key:'Enter'})));i.focus()},''),excluir('Excluir',()=>{db=db.filter(x=>x!=c);salvar();if(id==c.id)id=null;desenhar()}));
+li.append(bt(c.titulo,()=>abrir(c.id),''),el('small',c.msgs.at(-1).t.replace(/\n/g,' ').slice(0,55)),el('small',`${data(c.em)}, ${estado(c)}`),ac);u.append(li)}}
+function plano(c){const d=el('article',null,{className:'plano'}),P=c.plano;d.append(el('h2','Documento de solução'),el('progress',null,{max:100,value:prog(c)}),el('small',`${prog(c)}% concluído, ${estado(c)}`));
+['O que está errado?','Por que acontece?','O que pode resolver?','Como fazer?','Como saber se funcionou?'].forEach((h,i)=>{const s=el('section'),x=el('div');x.append(el('h3',h));for(const[k,v]of P.blocos[i])x.append(el('h4',k),el('p',v));
+if(i==3)for(const a of P.acoes){const l=el('label');l.append(el('input',null,{type:'checkbox',checked:a.ok,onchange:e=>{a.ok=e.target.checked;c.em=Date.now();salvar();desenhar(true)}}),el('span',a.t));x.append(l)}
+s.append(el('b','0'+(i+1)),x);d.append(s)});
+const b=bt('Copiar plano',()=>copiar(P.blocos.map((bl,i)=>`0${i+1}\n`+bl.map(([k,v])=>`${k}: ${v}`).join('\n')).join('\n\n')+'\n\nAções:\n'+P.acoes.map(a=>(a.ok?'[x] ':'[ ] ')+a.t).join('\n'),b),'b');d.append(b);return d}
+function controles(c){const d=el('div',null,{className:'ctl'});c.outro||={};
+for(const[k,o,rot,x,dica]of[['prazo',PRAZOS,'Quanto tempo você tem para resolver isso?','p','Ex.: 45 dias'],['tempo',TEMPOS,'Quanto tempo você consegue dedicar?','t','Ex.: sábados à tarde']]){const l=el('label',rot),s=el('select');o.forEach(v=>s.add(new Option(v,v)));s.value=c[k];const i=el('input',null,{value:c.outro[x]||'',placeholder:dica,hidden:c[k]!='Personalizado'});
+const muda=()=>{c[k]=s.value;c.outro[x]=s.value=='Personalizado'?i.value:'';salvar();desenhar(true)};s.onchange=i.onchange=muda;l.append(s,i);d.append(l)}return d}
+function desenhar(manter){const t=$('#tela'),pos=t.scrollTop,c=atual();t.textContent='';$('#caixa').hidden=vista!='chat';$('#tit').textContent=vista=='sol'?'Minhas soluções':vista=='cfg'?'Configurações':c?.titulo||'Nova origem';historico();
+$('#gerar').hidden=!c||!c.msgs.some(m=>!m.eu);$('#gerar').textContent=c?.plano?'Atualizar plano':'Transformar em plano';$('#gerar').disabled=!!ocupado;$('#vertempo').hidden=!c;
+if(vista=='sol'){const d=el('div');d.append(el('h1','Minhas soluções'));if(!db.length)d.append(el('p','Nenhum problema ainda. Comece uma nova origem.'));
+for(const x of db){const s=el('div',null,{className:'sol'});s.append(el('input',null,{value:x.titulo,ariaLabel:'Nome da solução',onchange:e=>{x.titulo=e.target.value.trim()||x.titulo;salvar();historico()}}),el('p','Problema: '+x.problema),el('p',`Criada em ${data(x.id)}. ${estado(x)}, ${prog(x)}%.`),el('progress',null,{max:100,value:prog(x)}),bt('Abrir conversa e plano',()=>abrir(x.id),'b'));d.append(s)}t.append(d);return}
+if(vista=='cfg'){const d=el('div');d.append(el('h1','Configurações'),el('h3','Privacidade'),el('p','As conversas ficam salvas neste navegador (localStorage), sem criptografia pelo app, até você excluí-las. Para responder, o texto da conversa é enviado ao Gemini, modelo de IA do Google, por meio do servidor deste site. No plano gratuito, o Google pode usar o conteúdo para melhorar os produtos dele. Evite dados sensíveis. A conformidade com a LGPD (Lei 13.709/2018) e o Marco Civil (Lei 12.965/2014) ainda não foi verificada.'),el('h3','Limites'),el('p','A IA pode errar. Confira informações importantes e procure um profissional em saúde, direito, finanças ou segurança.'),excluir('Limpar todo o histórico',()=>{ocupado?.ctrl.abort();db=[];salvar();abrir(null,'cfg')}));t.append(d);return}
+if(!c){const d=el('div',null,{className:'inicio'}),s=el('div',null,{className:'sug'});d.append(el('h1','O que você gostaria de transformar hoje?'),el('p','Todo problema merece uma nova origem.'),s);['Tenho um problema que não sei como resolver.','Quero desenvolver uma ideia.','Preciso de uma solução dentro de um prazo.','Quero melhorar algo na minha realidade.'].forEach(v=>s.append(bt(v,()=>{$('#txt').value=v;digitar();$('#txt').focus()},'')));t.append(d);return}
+let ult;for(const m of c.msgs){ult=balao(m);t.append(ult)}
+if(tempoAberto)t.append(controles(c));if(c.plano)t.append(plano(c));
+if(ocupado?.id==c.id){if(ocupado.texto){t.append(ocupado.no=balao({t:ocupado.texto},true))}else{const p=el('div',null,{className:'pensa-linha pensa'});p.append(el('canvas',null,{width:144,height:144}),el('span',ocupado.plano?'Montando seu plano…':'Pensando no que você disse…'));t.append(p);universo(p)}}
+if(erro?.id==c.id){const d=el('div',erro.t,{className:'erro',role:'alert'});if(erro.de)d.append(el('br'),bt('Tentar de novo',erro.de));t.append(d)}
+t.scrollTop=manter?pos:t.scrollHeight;return ult}
+function balao(m,parcial){const d=el('div',null,{className:'msg '+(m.eu?'eu':'ia')});if(!m.eu)d.append(el('span','origem',{className:'quem'}));d.append(el('span',m.t));if(!m.eu&&!parcial){const b=bt('Copiar resposta',()=>copiar(m.t,b));d.append(el('br'),b)}return d}
+const uni=$('#uni'),txt=$('#txt');universo(uni);
+let ia;const pronta=Promise.resolve();
+ia=async(messages,o={})=>{const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages}),signal:o.signal});if(!r.ok)throw{code:r.status==429?'rate_limited':'erro'};return r.json()};
+ia.json=async(m,o)=>{const{text}=await ia(m,o);return JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1))};
+const PAPEL=`Você é a Origem, uma IA que ajuda pessoas a resolver problemas reais. Converse em português do Brasil, como um parceiro inteligente, analítico, criativo e caloroso sem exagero.
+Responda ao que a pessoa acabou de dizer, usando os detalhes e o contexto da conversa. Mostre que entendeu pelo conteúdo, sem fórmulas como "Entendi" repetidas. Ajuste tamanho e tom ao momento: em geral 2 a 3 parágrafos curtos. Faça no máximo uma pergunta específica, e só se precisar; se já há informação suficiente, avance com ideias práticas e progressivas. Se algo não funcionou, proponha outra abordagem. Não invente fatos e reconheça limites. Texto simples, sem markdown.
+Se houver risco à vida ou de autoagressão, acolha, não faça plano, indique CVV 188 e SAMU 192 e incentive chamar alguém de confiança.`;
+const contexto=c=>`\nPrazo da pessoa: ${c.prazo} ${c.outro?.p||''}. Tempo disponível: ${c.tempo} ${c.outro?.t||''}.`+(c.plano?`\nPlano atual: ${JSON.stringify(c.plano)}`:'');
+function conversa(c,fim){const L=[];for(const m of c.msgs.slice(-30)){const role=m.eu?'user':'assistant',u=L.at(-1);if(u?.role==role)u.content+='\n'+m.t;else L.push({role,content:m.t})}
+if(L[0].role!='user')L.unshift({role:'user',content:c.problema});L[0]={role:'user',content:PAPEL+contexto(c)+'\n\nMensagem: '+L[0].content};
+if(fim){if(L.at(-1).role=='user')L.at(-1).content+='\n\n'+fim;else L.push({role:'user',content:fim})}return L}
+const FALHAS={rate_limited:'Limite de uso da IA atingido. Espere um pouco e tente de novo.',not_granted:'O uso da IA não foi autorizado. Autorize o acesso para conversar.'};
+async function pedir(c,comoPlano){if(ocupado)return;erro=null;const eu=ocupado={id:c.id,texto:'',ctrl:new AbortController(),plano:comoPlano};uni.className='envia';uni.ariaLabel='Parar resposta';setTimeout(()=>{if(ocupado==eu)uni.className='pensa'},600);
+const ult=desenhar();if(!comoPlano&&ult&&!matchMedia('(prefers-reduced-motion:reduce)').matches)ult.animate([{transform:`translateY(${Math.max(40,$('#caixa').getBoundingClientRect().top-ult.getBoundingClientRect().top)}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:650,easing:'cubic-bezier(.2,.8,.2,1)'});
+try{await pronta;if(!ia)throw{code:'sem'};
+if(comoPlano){const o=await ia.json(conversa(c,'Com base na conversa, responda só com JSON {"blocos":[[["subtítulo","texto"]]],"acoes":["ação com quando e tempo estimado"]}. São 5 blocos: o que está errado (problema, sintomas, impacto); por que acontece (hipóteses, a verificar); o que pode resolver (principal, alternativas, riscos); como fazer (etapas, recursos, cronograma); como saber se funcionou (indicadores, metas). Respeite prazo, tempo, recursos e limitações; não prometa resultados.'),{cache:false,signal:eu.ctrl.signal});
+if(o.blocos?.length!=5||!o.blocos.every(b=>Array.isArray(b)&&b.every(Array.isArray))||!Array.isArray(o.acoes))throw{};c.plano={blocos:o.blocos,acoes:o.acoes.map(a=>({t:String(a),ok:c.plano?.acoes.some(x=>x.ok&&x.t==a)||false}))}}
+else{const r=await ia(conversa(c),{cache:false,signal:eu.ctrl.signal,onText:({text})=>{eu.texto=text;if(id!=c.id||vista!='chat')return;if(!eu.no){desenhar(true)}const t=$('#tela'),perto=t.scrollHeight-t.scrollTop-t.clientHeight<90;eu.no.children[1].textContent=text;if(perto)t.scrollTop=t.scrollHeight}});c.msgs.push({t:r.text+(r.truncated?'\n(resposta cortada; peça para continuar)':'')})}
+c.em=Date.now()}catch(x){if(eu.ctrl.signal.aborted){if(eu.texto)c.msgs.push({t:eu.texto+' (interrompida)'})}
+else erro={id:c.id,t:x?.code=='sem'?'A IA não está disponível neste acesso. Sua mensagem ficou salva. Abra este app pelo claude.ai, com sua conta.':FALHAS[x?.code]||'Não consegui obter a resposta da IA. Sua mensagem ficou salva.',de:x?.code=='sem'?null:()=>pedir(c,comoPlano)}}
+if(db.includes(c))salvar();ocupado=null;uni.ariaLabel='Enviar mensagem';digitar();if(id==c.id&&vista=='chat'){desenhar(true);const t=$('#tela');if(comoPlano&&c.plano)t.querySelector('.plano')?.scrollIntoView({block:'start'})}else historico();$('#gerar').disabled=false}
+function digitar(){txt.style.height='auto';txt.style.height=txt.scrollHeight+'px';if(!ocupado)uni.className=txt.value?'digita':''}
+txt.oninput=digitar;txt.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!ocupado)$('#caixa').requestSubmit()}};
+$('#caixa').onsubmit=e=>{e.preventDefault();if(ocupado){ocupado.ctrl.abort();return}const m=txt.value.trim();if(!m){txt.focus();return}
+let c=atual();if(!c){const curto=m.split(/[.!?\n]/)[0];c={id:Date.now(),titulo:curto.length>44?curto.slice(0,44)+'…':curto||'Nova conversa',problema:m,msgs:[],prazo:PRAZOS[5],tempo:TEMPOS[5]};db.push(c);id=c.id}
+c.msgs.push({eu:1,t:m});c.em=Date.now();salvar();txt.value='';digitar();pedir(c)};
+$('#gerar').onclick=()=>{const c=atual();if(c)pedir(c,true)};
+$('#vertempo').onclick=()=>{tempoAberto=!tempoAberto;desenhar();};
+$('#nova').onclick=$('#topo').onclick=()=>{tempoAberto=false;abrir(null);txt.value='';digitar();txt.focus()};$('#busca').oninput=historico;$('#irS').onclick=()=>abrir(id,'sol');$('#irC').onclick=()=>abrir(id,'cfg');
+$('#menu').onclick=()=>document.body.classList.toggle(innerWidth>800?'fechado':'aberto');
+$('main').addEventListener('click',e=>{if(!e.target.closest('#menu'))document.body.classList.remove('aberto')});
+id=db.length?[...db].sort((a,b)=>b.em-a.em)[0].id:null;desenhar();
+</script></body></html>
